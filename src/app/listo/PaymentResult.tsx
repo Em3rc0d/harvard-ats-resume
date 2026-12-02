@@ -3,21 +3,23 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { clearDraft } from "@/components/editor/draft";
 import { track } from "@/lib/analytics";
+import { paymentReturnStatus } from "./paymentReturn";
 import styles from "./PaymentResult.module.css";
 
-type Status = "checking" | "paid" | "pending" | "not_found" | "error";
+type Status = "checking" | "paid" | "pending" | "not_found" | "error" | "failed";
 
 const POLL_MS = 2000;
 const MAX_POLLS = 30;
 
 export function PaymentResult() {
-  const id = useSearchParams().get("orden") ?? "";
-  const [status, setStatus] = useState<Status>("checking");
+  const params = useSearchParams();
+  const id = params.get("orden") ?? "";
+  const [status, setStatus] = useState<Status>(() => paymentReturnStatus(params));
   const [round, setRound] = useState(0);
 
   useEffect(() => {
+    if (status === "failed") return;
     let cancelled = false;
     let polls = 0;
     async function check() {
@@ -29,7 +31,6 @@ export function PaymentResult() {
         const body = await res.json();
         if (body.status === "paid") {
           setStatus("paid");
-          clearDraft();
           track("paid");
           return;
         }
@@ -42,6 +43,7 @@ export function PaymentResult() {
     }
     check();
     return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- polling restarts only on a new order or an explicit retry
   }, [id, round]);
 
   const retry = () => { setStatus("checking"); setRound((r) => r + 1); };
@@ -70,6 +72,16 @@ export function PaymentResult() {
         <div className="spinner" />
         <h1>Confirmando tu pago…</h1>
         <p className={styles.lead}>Esperando la confirmación de Mercado Pago. No cierres esta página.</p>
+      </div>
+    );
+  }
+
+  if (status === "failed") {
+    return (
+      <div className={styles.box}>
+        <h1>Tu pago no se completó</h1>
+        <p className={styles.lead}>No se hizo ningún cobro. Tu CV sigue guardado en el editor: puedes intentarlo de nuevo con otra tarjeta o con Yape.</p>
+        <Link href="/editor" className="btn gold lg">Volver al editor e intentar de nuevo</Link>
       </div>
     );
   }

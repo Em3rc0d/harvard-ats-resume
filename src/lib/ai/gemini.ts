@@ -9,11 +9,13 @@ export class AIUnavailable extends Error {}
 export class ModelOutputInvalid extends Error {}
 
 const MODEL = "gemini-2.5-flash";
-const TIMEOUT_MS = 30_000;
+/** Total time for all attempts; kept under the routes' maxDuration so the function is never killed mid-call. */
+const DEFAULT_BUDGET_MS = 25_000;
+const MIN_RETRY_MS = 5_000;
 
-type Input<T> = { system: string; parts: GeminiPart[]; schema: z.ZodType<T>; mock: () => T };
+type Input<T> = { system: string; parts: GeminiPart[]; schema: z.ZodType<T>; mock: () => T; budgetMs?: number };
 
-async function callOnce<T>(input: Input<T>): Promise<T> {
+async function callOnce<T>(input: Input<T>, timeoutMs: number): Promise<T> {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
   let res: Response;
   try {
@@ -25,7 +27,7 @@ async function callOnce<T>(input: Input<T>): Promise<T> {
         contents: [{ role: "user", parts: input.parts }],
         generationConfig: { responseMimeType: "application/json", temperature: 0.2 },
       }),
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     });
   } catch (error) {
     throw new AIUnavailable(error instanceof Error ? error.message : "fetch failed");
@@ -49,10 +51,13 @@ async function callOnce<T>(input: Input<T>): Promise<T> {
 
 export async function generateJson<T>(input: Input<T>): Promise<T> {
   if (servicesMode() === "mock") return input.schema.parse(input.mock());
+  const deadline = Date.now() + (input.budgetMs ?? DEFAULT_BUDGET_MS);
   try {
-    return await callOnce(input);
+    return await callOnce(input, deadline - Date.now());
   } catch (error) {
     if (!(error instanceof AIUnavailable || error instanceof ModelOutputInvalid)) throw error;
-    return await callOnce(input);
+    const remaining = deadline - Date.now();
+    if (remaining < MIN_RETRY_MS) throw error;
+    return await callOnce(input, remaining);
   }
 }

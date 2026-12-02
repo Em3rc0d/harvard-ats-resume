@@ -1,11 +1,12 @@
 import { createHash } from "node:crypto";
+import { requireEnv, servicesMode } from "../env";
 import { getStores } from "../store";
 import type { UsageKind, UsageStore } from "../store/types";
 
 export const LIMITS: Record<UsageKind, number> = { analyses: 5, improvements: 40 };
 
 export function hashIp(ip: string): string {
-  const salt = process.env.IP_HASH_SALT?.trim() || "dev-salt";
+  const salt = servicesMode() === "live" ? requireEnv("IP_HASH_SALT") : process.env.IP_HASH_SALT?.trim() || "dev-salt";
   return createHash("sha256").update(salt + ip).digest("hex");
 }
 

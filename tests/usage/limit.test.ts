@@ -20,3 +20,13 @@ describe("usage limits", () => {
     expect(hashIp("1.1.1.1")).not.toBe(hashIp("1.1.1.2"));
   });
 });
+
+describe("ip hash salt", () => {
+  it("is required in live mode", async () => {
+    const { vi } = await import("vitest");
+    vi.stubEnv("SERVICES_MODE", "live");
+    vi.stubEnv("IP_HASH_SALT", "");
+    expect(() => hashIp("1.1.1.1")).toThrow("MISSING_ENV:IP_HASH_SALT");
+    vi.unstubAllEnvs();
+  });
+});

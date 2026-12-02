@@ -28,3 +28,15 @@ describe("draft storage", () => {
     expect(DRAFT_KEY).toBe("cvengine.draft.v1");
   });
 });
+
+describe("draft diagnosis validation", () => {
+  it("keeps the resume and drops a malformed diagnosis", () => {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({ resume: sampleResume, lang: "es", diagnosis: {} }));
+    expect(loadDraft()).toEqual({ resume: sampleResume, lang: "es", diagnosis: null });
+  });
+  it("keeps a well-formed diagnosis", () => {
+    const diagnosis = { score: 70, criteria: [], topIssues: [] };
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({ resume: sampleResume, lang: "es", diagnosis }));
+    expect(loadDraft()?.diagnosis).toEqual(diagnosis);
+  });
+});

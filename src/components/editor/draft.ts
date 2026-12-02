@@ -6,18 +6,24 @@ export const DRAFT_KEY = "cvengine.draft.v1";
 
 export type Draft = { resume: Resume; lang: Lang; diagnosis: Diagnosis | null };
 
-const DraftSchema = z.object({
-  resume: ResumeSchema,
-  lang: LangSchema,
-  diagnosis: z.custom<Diagnosis>((v) => v !== undefined).nullable().default(null),
+const CriterionSchema = z.object({
+  id: z.string(), label: z.string(), score: z.number(), max: z.number(),
+  status: z.enum(["ok", "warn", "bad"]), tip: z.string(),
 });
+const DiagnosisSchema = z.object({ score: z.number(), criteria: z.array(CriterionSchema), topIssues: z.array(CriterionSchema) });
+
+const DraftSchema = z.object({ resume: ResumeSchema, lang: LangSchema });
 
 export function loadDraft(): Draft | null {
   try {
     const raw = localStorage.getItem(DRAFT_KEY);
     if (!raw) return null;
-    const parsed = DraftSchema.safeParse(JSON.parse(raw));
-    return parsed.success ? (parsed.data as Draft) : null;
+    const json = JSON.parse(raw);
+    const parsed = DraftSchema.safeParse(json);
+    if (!parsed.success) return null;
+    // A bad diagnosis (old format, partial write) must not cost the user their CV.
+    const diagnosis = DiagnosisSchema.safeParse(json?.diagnosis);
+    return { ...parsed.data, diagnosis: diagnosis.success ? (diagnosis.data as Diagnosis) : null };
   } catch {
     return null;
   }

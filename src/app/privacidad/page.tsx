@@ -10,9 +10,9 @@ export default function Privacy() {
       <p>Responsable del tratamiento: {owner}, RUC {ruc}. Contacto: {email}. Tratamos tus datos conforme a la Ley N.º 29733, Ley de Protección de Datos Personales.</p>
       <h2>Qué datos tratamos y para qué</h2>
       <ul>
-        <li><b>El archivo de tu CV:</b> se procesa para generar tu diagnóstico y <b>no se guarda</b>; se descarta al terminar el análisis.</li>
-        <li><b>Tu borrador:</b> se guarda solo en tu navegador (almacenamiento local). No lo recibimos hasta que pagas.</li>
-        <li><b>Tu CV al pagar:</b> guardamos el contenido de tu CV y los datos de la orden para generar tu PDF y permitir la re-descarga durante 7 días, y para atender reclamos.</li>
+        <li><b>El archivo de tu CV:</b> se envía a Google Gemini para leerlo y generar tu diagnóstico. Nosotros <b>no lo guardamos</b>; se descarta al terminar el análisis.</li>
+        <li><b>Tu borrador:</b> se guarda en tu navegador (almacenamiento local) mientras editas.</li>
+        <li><b>Tu CV al ir a pagar:</b> cuando haces clic en «Descargar PDF» creamos una orden con el contenido de tu CV, aunque no completes el pago. La usamos para generar tu PDF, permitir la re-descarga durante 7 días y atender reclamos. Puedes pedir su eliminación escribiéndonos.</li>
         <li><b>Tu dirección IP:</b> se guarda de forma anonimizada (hash) para limitar el uso diario y evitar abusos.</li>
         <li><b>Libro de Reclamaciones:</b> los datos que ingreses se usan para atender tu reclamo o queja.</li>
       </ul>

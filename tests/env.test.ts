@@ -28,3 +28,16 @@ describe("env", () => {
     expect(siteUrl()).toBe("https://cvengine.pe");
   });
 });
+
+describe("production safety", () => {
+  it("never runs mock services on a Vercel production deployment", () => {
+    vi.stubEnv("SERVICES_MODE", "mock");
+    vi.stubEnv("VERCEL_ENV", "production");
+    expect(servicesMode()).toBe("live");
+  });
+  it("still allows mock on Vercel previews", () => {
+    vi.stubEnv("SERVICES_MODE", "mock");
+    vi.stubEnv("VERCEL_ENV", "preview");
+    expect(servicesMode()).toBe("mock");
+  });
+});

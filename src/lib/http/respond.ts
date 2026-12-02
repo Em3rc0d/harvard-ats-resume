@@ -1,6 +1,6 @@
 export const MESSAGES = {
   NO_FILE: "Sube tu CV en PDF o Word.",
-  TOO_LARGE: "El archivo pesa más de 5 MB. Prueba con una versión más liviana.",
+  TOO_LARGE: "El archivo pesa más de 4 MB. Prueba con una versión más liviana.",
   UNSUPPORTED_TYPE: "Solo aceptamos archivos PDF o Word (.docx).",
   EMPTY: "El archivo está vacío.",
   EXTRACTION_FAILED: "No pudimos leer tu CV. Puedes llenar tus datos a mano.",

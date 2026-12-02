@@ -1,7 +1,8 @@
 import { extractText, getDocumentProxy } from "unpdf";
 import mammoth from "mammoth";
 
-export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+/** Below Vercel's 4.5 MB request body limit, so oversized files get our own message. */
+export const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 
 export const PDF_MIME = "application/pdf";
 export const DOCX_MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";

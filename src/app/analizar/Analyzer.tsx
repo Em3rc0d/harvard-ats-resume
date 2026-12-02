@@ -8,6 +8,7 @@ import { saveDraft } from "@/components/editor/draft";
 import { track } from "@/lib/analytics";
 import type { Diagnosis } from "@/lib/diagnosis/diagnose";
 import { emptyResume, type Resume } from "@/lib/resume/schema";
+import { analyzeErrorState } from "./analyzeError";
 import styles from "./Analyzer.module.css";
 
 type State =
@@ -16,7 +17,7 @@ type State =
   | { kind: "done"; resume: Resume; diagnosis: Diagnosis }
   | { kind: "error"; message: string; offerManual: boolean };
 
-const MAX_BYTES = 5 * 1024 * 1024;
+const MAX_BYTES = 4 * 1024 * 1024;
 const ACCEPT = ".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document";
 
 export function Analyzer() {
@@ -31,7 +32,7 @@ export function Analyzer() {
       return;
     }
     if (file.size > MAX_BYTES) {
-      setState({ kind: "error", message: "El archivo pesa más de 5 MB. Prueba con una versión más liviana.", offerManual: false });
+      setState({ kind: "error", message: "El archivo pesa más de 4 MB. Prueba con una versión más liviana.", offerManual: false });
       return;
     }
     setState({ kind: "loading", fileName: file.name });
@@ -40,13 +41,9 @@ export function Analyzer() {
       const form = new FormData();
       form.append("file", file);
       const res = await fetch("/api/analyze", { method: "POST", body: form });
-      const body = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        setState({
-          kind: "error",
-          message: body.message ?? "Ocurrió un error inesperado. Intenta de nuevo.",
-          offerManual: ["EXTRACTION_FAILED", "AI_UNAVAILABLE", "LIMIT_REACHED", "INTERNAL"].includes(body.error),
-        });
+      const body = await res.json().catch(() => null);
+      if (!res.ok || !body) {
+        setState({ kind: "error", ...analyzeErrorState(res.status, body) });
         return;
       }
       setState({ kind: "done", resume: body.resume, diagnosis: body.diagnosis });
@@ -99,7 +96,7 @@ export function Analyzer() {
             <p className={styles.icon} aria-hidden>📄</p>
             <p><b>Arrastra tu CV aquí</b> o</p>
             <button className="btn" onClick={() => input.current?.click()}>Elegir archivo</button>
-            <p className="hint">PDF o Word (.docx), máximo 5 MB</p>
+            <p className="hint">PDF o Word (.docx), máximo 4 MB</p>
             <input
               ref={input}
               type="file"

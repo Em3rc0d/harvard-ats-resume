@@ -15,7 +15,7 @@
 - Price: **S/ 9.90**, currency `PEN`, stored as `amount_cents = 990`. One-time payment.
 - Re-download window: **7 days** after `paid_at`.
 - Usage limits per hashed IP per UTC day: **5 analyses, 40 improvements**.
-- Upload: PDF or DOCX only, **max 5 MB**. Uploaded files are never persisted.
+- Upload: PDF or DOCX only, **max 4 MB** (Vercel body limit; was 5 MB). Uploaded files are never persisted.
 - The AI never adds facts: an improvement that introduces a number, a capitalized proper noun or a year not present in the original is discarded.
 - The score is computed by code (`diagnose`), never by the AI.
 - PDF download requires `orders.status = 'paid'`; the return URL never marks an order paid; only a verified webhook does.
