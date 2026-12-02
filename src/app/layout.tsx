@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import "./b2.css";
 
 export const metadata: Metadata = {
-  title: "CV Engine vNext",
-  description: "Evidence-bound career intelligence.",
+  title: "CVEngine",
+  description: "Tu CV formato Harvard, listo para ATS.",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="es">
       <body>{children}</body>
     </html>
   );
