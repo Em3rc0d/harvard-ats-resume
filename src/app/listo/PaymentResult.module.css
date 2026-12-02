@@ -1,0 +1,7 @@
+.box { max-width: 620px; margin: 56px auto 80px; text-align: center; display: grid; justify-items: center; gap: 12px; }
+.box h1 { font-size: 32px; letter-spacing: -.02em; margin: 0; }
+.lead { color: var(--muted); margin: 0; }
+.check { width: 64px; height: 64px; border-radius: 50%; background: #e3f3ea; color: var(--ok); display: grid; place-items: center; font-size: 30px; }
+.save { text-align: left; width: 100%; margin-top: 12px; }
+.save p { margin: 6px 0; color: var(--muted); }
+.save code { display: block; word-break: break-all; font-size: 13px; background: var(--soft); padding: 8px 10px; border-radius: 8px; }
