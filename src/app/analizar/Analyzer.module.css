@@ -1,0 +1,13 @@
+.page { max-width: 680px; margin: 40px auto 64px; display: grid; gap: 18px; }
+.page h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; letter-spacing: -.03em; margin: 0; }
+.lead { color: var(--muted); font-size: 17px; margin: 0; }
+.drop { border: 2px dashed #c9cfd8; border-radius: 16px; background: #fff; padding: 40px 20px; text-align: center; display: grid; justify-items: center; gap: 6px; transition: border-color .15s, background .15s; }
+.drop p { margin: 0; }
+.dragging { border-color: var(--brand); background: var(--soft); }
+.icon { font-size: 40px; }
+.alt { text-align: center; color: var(--muted); }
+.result { max-width: 760px; margin: 32px auto 64px; display: grid; gap: 18px; }
+.next { display: grid; gap: 12px; justify-items: start; background: var(--brand); color: #fff; border-radius: 14px; padding: 22px; }
+.next h2 { margin: 0; font-size: 22px; }
+.next p { margin: 4px 0 0; color: #d6deea; }
+.next :global(.linkbtn) { color: #fff; }

@@ -1,0 +1,21 @@
+.form h4 { margin: 24px 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.form h4:first-child { margin-top: 0; }
+.entry { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 12px; background: #fcfcfa; }
+.row3 { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 10px; }
+.entryActions { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+.danger { background: none; border: 0; color: var(--bad); font-size: 13px; padding: 6px 0; }
+.bullet { margin-top: 8px; }
+.bulletRow { display: flex; gap: 8px; align-items: flex-start; }
+.bulletRow textarea { min-height: 62px; font-size: 14px; }
+.bulletActions { display: grid; gap: 6px; flex: none; }
+.ai { border: 1px solid #d9c591; background: #fbf6e7; color: #6b5414; border-radius: 8px; padding: 6px 9px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.ai:hover:not(:disabled) { background: #f6edcf; }
+.remove { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 4px; font-size: 12px; color: var(--muted); }
+.suggestion { margin-top: 8px; border: 1px solid #d9c591; background: #fffbef; border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+.suggestion p { margin: 0 0 6px; }
+.suggestionLabel { font-size: 12px; font-weight: 700; color: #6b5414; text-transform: uppercase; letter-spacing: .06em; }
+.suggestionActions { display: flex; gap: 8px; }
+.suggestionActions :global(.btn) { padding: 7px 12px; font-size: 14px; }
+@media (max-width: 860px) {
+  .row3 { grid-template-columns: 1fr; }
+}

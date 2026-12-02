@@ -4,6 +4,7 @@ import nextTs from "eslint-config-next/typescript";
 const config = [
   ...nextVitals,
   ...nextTs,
+  { rules: { "@typescript-eslint/no-unused-vars": ["warn", { argsIgnorePattern: "^_", varsIgnorePattern: "^_", destructuredArrayIgnorePattern: "^_" }] } },
   { ignores: [".next/**", "node_modules/**", ".superpowers/**", "next-env.d.ts", "playwright-report/**", "test-results/**"] },
 ];
 
